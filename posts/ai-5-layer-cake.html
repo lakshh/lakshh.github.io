@@ -1,0 +1,147 @@
+<figure>
+    <img src="../images/layered-cake.png" alt="A graphical representation of the AI 5-layer cake">
+</figure>
+
+<section>
+    <p>
+        This post is an expansion on Jensen Huang's talk about AI during the recent World Economic Forum discussion with
+        BlackRock CEO Larry Fink.
+    </p>
+    <p>
+        The analogy of comparing AI to a 5-layer cake was succinct and helps explain the broader AI ecosystem.
+    </p>
+    <p>
+        Jensen Huang framed the AI ecosystem as "a five-layer cake," spanning energy, chips, data centers, AI models,
+        and, ultimately, the application layer.
+    </p>
+    <p>
+        While most attention today is focused on AI models, those models sit on top of a much larger stack of
+        infrastructure. Let us try to understand what each layer means and why it is important for the AI ecosystem.
+    </p>
+</section>
+
+<section aria-labelledby="energy">
+    <h2 id="energy">Energy</h2>
+    <p>
+        This can be considered the foundational layer. AI systems have two main parts - training and inference. The
+        training part is where large datasets are used to train the AI models. The inference part is where the model
+        responds to requests using the trained model.
+    </p>
+    <p>
+        Massive amounts of power are required for both training and inference, particularly training. Training is an
+        upfront, extremely high upfront capital expenditure; inference (running the model for users) is an ongoing
+        operational cost. A single training run for a frontier model (such as GPT or Gemini) would need 100 GWh, and
+        that would roughly translate to $10M in electricity expenses alone.
+    </p>
+    <p>
+        This has led energy to become a major bottleneck, and AI companies are exploring building their own "off-grid"
+        power plants exclusively to train and run their frontier models.
+    </p>
+    <p>
+        The expense of building AI infrastructure is also directly proportional to the energy needs. According to
+        current industry benchmarks, the approximate cost to build a fully-equipped 1 GW AI data center ranges from $35
+        billion to $55 billion. You can now understand why new investments in AI infrastructure are using energy demand
+        as the primary metric to denote size.
+    </p>
+</section>
+
+<section aria-labelledby="chips">
+    <h2 id="chips">Chips</h2>
+    <p>
+        Chips provide the computational and memory power for training and inference. Both compute and memory modules are
+        typically packed into a multi-chip module, which forms the core processing units of modern AI infrastructure.
+    </p>
+    <p>
+        Nvidia is the market leader in the compute chip space, and AMD is the primary challenger. Google has its own
+        compute chips called TPUs (Tensor Processing Units). SK Hynix, Samsung, and Micron are the leading players in
+        the memory segment.
+    </p>
+    <p>
+        Broadcom is the king of AI networking; they help the thousands of computing nodes in a data center to talk to
+        each other instantly.
+    </p>
+    <p>
+        All these companies provide the shovels to the AI infrastructure mining business, which has helped them grow in
+        revenue and market capitalization. As a negative side effect, the cost of memory chips has become much higher
+        for retail users.
+    </p>
+</section>
+
+<section aria-labelledby="data-centers">
+    <h2 id="data-centers">Data centers</h2>
+    <p>
+        These are facilities where the AI infrastructure resides and runs. They contain the chips, which are powered
+        using energy from power plants, and where large clusters of compute chips train AI models.
+    </p>
+    <p>
+        This requires vast amounts of real estate and access to fresh water, which is used for cooling purposes. A 1 GW
+        data center facility can span several hundred acres of land and may use up to 12-18 million liters of fresh
+        water per day.
+    </p>
+    <p>
+        While the companies owning the frontier models are building their own data centers across the planet, there are
+        other companies, like AWS, Oracle, and CoreWeave, that host AI infrastructure for a fee.
+    </p>
+</section>
+
+<section aria-labelledby="ai-models">
+    <h2 id="ai-models">AI models</h2>
+    <p>
+        This layer hogs the limelight in the news more often than the others. AI models are mathematical functions
+        implemented in software that learn patterns from data during training, and store those patterns as parameters
+        (weights), which are then used to produce predictions or outputs for new inputs.
+    </p>
+    <p>
+        Large Language Models (LLMs) are AI models based on the Transformer architecture that learn to predict the next
+        token in a sequence and use this capability to generate coherent text responses for a given input or query.
+    </p>
+    <p>
+        Popular LLMs are GPT, Claude, and Gemini. There are also open-weight models (not open-source) such as Llama,
+        Mistral, Qwen, and Gemma.
+    </p>
+    <p>
+        Parameters are the numerical weights inside the model that are learned during training. The parameter count of a
+        model roughly indicates the model capacity and the memory and compute required to run it. You will be able to
+        run smaller models on your laptop using Ollama or LM Studio if the machine has roughly 32GB-64GB of RAM.
+        Although data is not explicitly shown in the five layers, the patterns learned from the data are encoded in the
+        model’s parameters.
+    </p>
+</section>
+
+<section aria-labelledby="applications">
+    <h2 id="applications">Applications</h2>
+    <p>
+        This layer consists of software applications that use AI models for inference. A common example is ChatGPT, a
+        chatbot application that uses GPT models from OpenAI to generate responses.
+    </p>
+    <p>
+        This is the layer where business applications use AI models to integrate AI capabilities into their workflows to
+        provide better services to their users and clients, thereby giving them an edge over competitors and a
+        potentially higher market share.
+    </p>
+    <p>
+        The application layer is also evolving to improve the performance of AI models by providing them with more
+        relevant knowledge (using techniques like RAG), context engineering, and skills/tools.
+    </p>
+    <p>
+        Today, the most common applications using AI are software development and search. The usage in other business
+        areas is still expanding and evolving. Soon, all applications will use some form of AI as part of their
+        services, and that will be considered the norm.
+    </p>
+</section>
+
+<section aria-labelledby="conclusion">
+    <h2 id="conclusion">Looking Forward</h2>
+    <p>
+        The ability to build such applications, along with an understanding of the domain areas and the constraints and
+        regulations within them, will be important skills that everyone will have to develop to remain relevant.
+    </p>
+    <p style="margin-top: 40px; font-style: italic; color: var(--color-text-muted);">
+        In essence, the five layers form a dependency chain: applications rely on models, models rely on data centers,
+        data centers rely on chips, and chips ultimately rely on energy.
+    </p>
+    <p>
+        Reference Link - <a href="https://blogs.nvidia.com/blog/davos-wef-blackrock-ceo-larry-fink-jensen-huang/"
+            target="_blank">https://blogs.nvidia.com/blog/davos-wef-blackrock-ceo-larry-fink-jensen-huang/</a>
+    </p>
+</section>

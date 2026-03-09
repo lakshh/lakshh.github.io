@@ -54,5 +54,12 @@ const BLOG_POSTS = [
         date: "2026-02-16",
         tags: ["AI", "Software Engineering"],
         contentPath: 'posts/ai-review.html'
+    },
+    {
+        id: 9,
+        title: "AI: 5-Layer Cake",
+        date: "2026-03-09",
+        tags: ["AI"],
+        contentPath: 'posts/ai-5-layer-cake.html'
     }
 ].sort((a, b) => new Date(b.date) - new Date(a.date)); // Sort by date, newest first
