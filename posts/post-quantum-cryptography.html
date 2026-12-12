@@ -2,9 +2,9 @@
     <h2 id="introduction">Introduction</h2>
     <p>
         Major technology companies recently backed efforts to accelerate the move to <strong>post-quantum
-        cryptography (PQC)</strong>. This short guide explains the main concepts in the Java ecosystem and what to
+            cryptography (PQC)</strong>. This short guide explains the main concepts in the Java ecosystem and what to
         change in an existing application. <strong>TLS 1.3 is required for the post-quantum key exchange covered
-        here.</strong>
+            here.</strong>
     </p>
 </section>
 
@@ -87,7 +87,7 @@
     <p>
         Some cryptography libraries offer a separate FIPS variant. If your project requires FIPS 140-3, use a
         validated version of that variant, such as Bouncy Castle’s <code>bc-fips</code> in place of its standard
-        <code>bcprov</code> library. Run it in the approved configuration described in the module’s security policy.
+        <code>bcprov</code> library.
     </p>
 </section>
 
@@ -98,8 +98,7 @@
     <p>
         <strong>Java 17</strong> can run hybrid TLS with <strong>BCJSSE 1.87</strong>. For built-in hybrid TLS, use
         a <strong>JDK 27</strong> distribution that includes it or an earlier JDK update that has backported it. For
-        example, some <strong>JDK 25</strong> distributions include it from <strong>25.0.5</strong>. Check the
-        release notes for the exact distribution and update you deploy.
+        example, some <strong>JDK 25</strong> distributions include it from <strong>25.0.5</strong>.
     </p>
 
     <h3>JSSE provider</h3>
