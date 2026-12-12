@@ -1,0 +1,135 @@
+<section aria-labelledby="introduction">
+    <h2 id="introduction">Introduction</h2>
+    <p>
+        Major technology companies recently backed efforts to accelerate the move to <strong>post-quantum
+        cryptography (PQC)</strong>. This short guide explains the main concepts in the Java ecosystem and what to
+        change in an existing application. <strong>TLS 1.3 is required for the post-quantum key exchange covered
+        here.</strong>
+    </p>
+</section>
+
+<section aria-labelledby="what-is-tls">
+    <h2 id="what-is-tls">What is TLS?</h2>
+    <p>
+        Transport Layer Security (TLS) protects data in transit. HTTPS uses TLS to encrypt traffic, detect
+        tampering, and verify the server’s identity. To use post-quantum key exchange, both endpoints must negotiate
+        a group that uses a post-quantum algorithm.
+    </p>
+</section>
+
+<section aria-labelledby="tls-handshake-and-mutual-tls">
+    <h2 id="tls-handshake-and-mutual-tls">TLS handshake and mutual TLS</h2>
+    <p>
+        During the handshake, the client and server agree on connection settings and establish a shared secret. They
+        use that secret to derive the keys that protect traffic. In typical HTTPS, the server presents a certificate
+        and signs the handshake to prove it holds the matching private key.
+    </p>
+    <p>
+        In <strong>mutual TLS (mTLS)</strong>, the server also asks the client for a certificate. The client
+        presents its certificate and signs the handshake with its own private key. The server verifies the
+        certificate and signature to authenticate the client.
+    </p>
+</section>
+
+<section aria-labelledby="jsse-and-tls-providers">
+    <h2 id="jsse-and-tls-providers">JSSE and TLS providers</h2>
+    <p>
+        <strong>Java Secure Socket Extension (JSSE)</strong> is the standard Java API for TLS. Applications and
+        frameworks use classes such as <code>SSLContext</code> to configure connections. A TLS provider such as
+        <strong>SunJSSE</strong> or <strong>BCJSSE</strong> runs the handshake. The available TLS features depend on
+        the Java version, the provider version, and the configuration.
+    </p>
+</section>
+
+<section aria-labelledby="cryptography-providers">
+    <h2 id="cryptography-providers">Cryptography providers</h2>
+    <p>
+        A cryptography provider performs operations such as signing, verifying signatures, and encrypting traffic.
+        <strong>BC</strong> and <strong>Jipher</strong> are examples. In a SunJSSE + Jipher setup, SunJSSE runs the
+        handshake and Jipher supplies the cryptographic operations SunJSSE requests.
+    </p>
+</section>
+
+<section aria-labelledby="post-quantum-key-exchange-and-hybrid-tls">
+    <h2 id="post-quantum-key-exchange-and-hybrid-tls">Post-quantum key exchange and hybrid TLS</h2>
+    <p>
+        A <strong>key exchange group</strong> is a named set of algorithms and parameters that tells both endpoints
+        how to establish a shared secret. The client offers the groups it supports, and the server selects one they
+        have in common.
+    </p>
+    <p>
+        <strong>X25519</strong> is a traditional key exchange group. It uses elliptic curve Diffie–Hellman to let
+        both sides compute the same secret without sending that secret over the connection.
+    </p>
+    <p>
+        <strong>Hybrid TLS</strong> combines a traditional key exchange with a post-quantum method in the same
+        handshake. For example, <strong><code>X25519MLKEM768</code></strong> combines X25519 with ML-KEM-768. TLS
+        uses both shared secrets to derive the traffic keys. The design aims to keep the traffic keys secure as long
+        as at least one of the two methods remains secure.
+    </p>
+</section>
+
+<section aria-labelledby="post-quantum-authentication">
+    <h2 id="post-quantum-authentication">Post-quantum authentication</h2>
+    <p>
+        A connection can use hybrid key exchange while the client and server authenticate with RSA or ECDSA. If your
+        policy also requires post-quantum authentication, the certificates and handshake signatures must meet that
+        requirement for each side that authenticates.
+    </p>
+</section>
+
+<section aria-labelledby="fips-140-3">
+    <h2 id="fips-140-3">FIPS 140-3</h2>
+    <p>
+        <strong>FIPS 140-3</strong> is a U.S. federal standard for the security of cryptographic modules. It covers
+        key handling, self-tests, and how the module operates.
+    </p>
+    <p>
+        Some cryptography libraries offer a separate FIPS variant. If your project requires FIPS 140-3, use a
+        validated version of that variant, such as Bouncy Castle’s <code>bc-fips</code> in place of its standard
+        <code>bcprov</code> library. Run it in the approved configuration described in the module’s security policy.
+    </p>
+</section>
+
+<section aria-labelledby="what-to-change-in-an-existing-java-application">
+    <h2 id="what-to-change-in-an-existing-java-application">What to change in an existing Java application</h2>
+
+    <h3>Java runtime</h3>
+    <p>
+        <strong>Java 17</strong> can run hybrid TLS with <strong>BCJSSE 1.87</strong>. For built-in hybrid TLS, use
+        a <strong>JDK 27</strong> distribution that includes it or an earlier JDK update that has backported it. For
+        example, some <strong>JDK 25</strong> distributions include it from <strong>25.0.5</strong>. Check the
+        release notes for the exact distribution and update you deploy.
+    </p>
+
+    <h3>JSSE provider</h3>
+    <p>
+        Select a TLS provider that supports the group your application requires. <strong>BCJSSE</strong> is supplied
+        by <code>bctls-jdk18on</code> version <strong>1.87</strong>. Configure your application or framework to
+        select <code>BCJSSE</code>. If you use the JDK’s built-in <strong>SunJSSE</strong> provider, confirm that
+        your JDK build supports <code>X25519MLKEM768</code>.
+    </p>
+
+    <h3>Cryptography provider</h3>
+    <p>
+        For <strong>BCJSSE 1.87 with BC</strong>, use <code>bcprov-jdk18on</code> and <code>bcutil-jdk18on</code> at
+        the same <strong>1.87</strong> version. <strong>SunJSSE</strong> can use the JDK’s built-in cryptography
+        providers. If you use <strong>Jipher 20.0</strong>, check its supported JDK distributions and versions. The
+        Jipher guide documents hybrid TLS groups for <strong>JDK 27</strong> and provides the configuration for FIPS
+        140-3 deployments.
+    </p>
+
+    <h3>TLS configuration</h3>
+    <p>
+        Use these JVM startup arguments to require <strong>TLS 1.3</strong> and
+        <strong><code>X25519MLKEM768</code></strong> on connections that inherit the provider defaults:
+    </p>
+    <pre class="code-block"><code>-Djdk.tls.client.protocols=TLSv1.3
+-Djdk.tls.server.protocols=TLSv1.3
+-Djdk.tls.namedGroups=X25519MLKEM768</code></pre>
+    <p>
+        Use the client argument for outbound connections and the server argument for inbound connections handled by
+        Java. If your application or framework sets its own protocols or groups, apply the same restrictions there.
+        Both endpoints must allow the group for the handshake to succeed.
+    </p>
+</section>
